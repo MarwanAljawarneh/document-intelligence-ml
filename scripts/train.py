@@ -1,4 +1,9 @@
-from sklearn.metrics import accuracy_score, f1_score
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+)
 
 from document_intelligence_ml.dataset_loader import load_news_dataset
 from document_intelligence_ml.training import (
@@ -6,6 +11,9 @@ from document_intelligence_ml.training import (
     split_training_data,
     train_model,
 )
+
+
+CATEGORY_NAMES = ["World", "Sports", "Business", "Sci/Tech"]
 
 
 def main():
@@ -24,9 +32,23 @@ def main():
     accuracy = accuracy_score(y_val, predictions)
     f1 = f1_score(y_val, predictions, average="macro")
 
-    print(f"Accuracy: {accuracy:.4f}")
+    print(f"\nAccuracy: {accuracy:.4f}")
     print(f"Macro F1: {f1:.4f}")
+
+    print("\nClassification Report:")
+    print(
+        classification_report(
+            y_val,
+            predictions,
+            labels=[0, 1, 2, 3],
+            target_names=CATEGORY_NAMES,
+        )
+    )
+
+    print("Confusion Matrix:")
+    print(confusion_matrix(y_val, predictions, labels=[0, 1, 2, 3]))
 
 
 if __name__ == "__main__":
     main()
+    
