@@ -5,6 +5,7 @@ from sklearn.metrics import (
     f1_score,
 )
 
+from document_intelligence_ml.evaluation import save_confusion_matrix
 from document_intelligence_ml.dataset_loader import load_news_dataset
 from document_intelligence_ml.training import (
     create_model,
@@ -48,7 +49,11 @@ def main():
     print("Confusion Matrix:")
     print(confusion_matrix(y_val, predictions, labels=[0, 1, 2, 3]))
 
+    save_confusion_matrix(
+        y_val,
+        predictions,
+        "reports/confusion_matrix.png",
+    )
 
 if __name__ == "__main__":
     main()
-    
