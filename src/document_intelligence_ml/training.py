@@ -30,3 +30,8 @@ def create_model() -> Pipeline:
             ("classifier", LogisticRegression(max_iter=1000)),
         ]
     )
+
+
+def train_model(model: Pipeline, x_train, y_train) -> Pipeline:
+    model.fit(x_train, y_train)
+    return model

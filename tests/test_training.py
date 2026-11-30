@@ -2,6 +2,7 @@
 from document_intelligence_ml.training import (
     create_model,
     split_training_data,
+    train_model,
 )
 
 
@@ -23,5 +24,27 @@ def test_training_split():
 
 def test_model_pipeline():
     model = create_model()
-
+    
     assert list(model.named_steps) == ["tfidf", "classifier"]
+
+def test_model_training():
+    texts = [
+        "football team wins championship",
+        "soccer team scores winning goal",
+        "basketball player wins tournament",
+        "stock market rises today",
+        "company reports strong earnings",
+        "investors expect market growth",
+    ]
+    labels = [1, 1, 1, 2, 2, 2]
+
+    model = create_model()
+    trained_model = train_model(model, texts, labels)
+
+    predictions = trained_model.predict([
+        "football team wins tournament",
+        "stock market reports growth",
+    ])
+
+    assert len(predictions) == 2
+    assert set(predictions).issubset({1, 2})
