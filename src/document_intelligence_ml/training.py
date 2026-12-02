@@ -1,4 +1,6 @@
+from pathlib import Path
 
+import joblib
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
@@ -35,3 +37,14 @@ def create_model() -> Pipeline:
 def train_model(model: Pipeline, x_train, y_train) -> Pipeline:
     model.fit(x_train, y_train)
     return model
+
+
+def save_model(model: Pipeline, output_path: str) -> None:
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    joblib.dump(model, path)
+
+
+def load_model(model_path: str) -> Pipeline:
+    return joblib.load(model_path)

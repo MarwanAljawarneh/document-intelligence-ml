@@ -276,6 +276,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "datasets" },
+    { name = "joblib" },
     { name = "matplotlib" },
     { name = "polars" },
     { name = "scikit-learn" },
@@ -289,6 +290,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "datasets", specifier = ">=5.2.0" },
+    { name = "joblib", specifier = ">=1.6.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "polars", specifier = ">=2.1.0" },
     { name = "scikit-learn", specifier = ">=1.9.1" },

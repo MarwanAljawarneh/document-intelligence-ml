@@ -9,6 +9,7 @@ from document_intelligence_ml.evaluation import save_confusion_matrix
 from document_intelligence_ml.dataset_loader import load_news_dataset
 from document_intelligence_ml.training import (
     create_model,
+    save_model,
     split_training_data,
     train_model,
 )
@@ -27,6 +28,7 @@ def main():
 
     model = create_model()
     model = train_model(model, x_train, y_train)
+    save_model(model, "models/news_classifier.pkl")
 
     predictions = model.predict(x_val)
 

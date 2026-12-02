@@ -1,6 +1,7 @@
-
 from document_intelligence_ml.training import (
     create_model,
+    load_model,
+    save_model,
     split_training_data,
     train_model,
 )
@@ -24,7 +25,7 @@ def test_training_split():
 
 def test_model_pipeline():
     model = create_model()
-    
+
     assert list(model.named_steps) == ["tfidf", "classifier"]
 
 def test_model_training():
@@ -48,3 +49,25 @@ def test_model_training():
 
     assert len(predictions) == 2
     assert set(predictions).issubset({1, 2})
+
+
+def test_model_save_and_load(tmp_path):
+    texts = [
+        "football team wins championship",
+        "soccer team scores winning goal",
+        "basketball player wins tournament",
+        "stock market rises today",
+        "company reports strong earnings",
+        "investors expect market growth",
+    ]
+    labels = [1, 1, 1, 2, 2, 2]
+
+    model = train_model(create_model(), texts, labels)
+
+    model_path = tmp_path / "classifier.joblib"
+    save_model(model, str(model_path))
+
+    loaded_model = load_model(str(model_path))
+
+    assert model_path.exists()
+    assert list(loaded_model.predict(texts)) == list(model.predict(texts))
