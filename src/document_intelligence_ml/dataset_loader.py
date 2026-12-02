@@ -1,8 +1,8 @@
 from datasets import load_dataset
 import polars as pl
 
-def load_news_dataset():
-    datasets = load_dataset("fancyzhx/ag_news", split="train")
+def load_news_dataset(split: str = "train"):
+    datasets = load_dataset("fancyzhx/ag_news", split=split)
 
     print(f"Loaded {len(datasets)} articles.")
 
